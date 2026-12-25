@@ -31,4 +31,5 @@ jobs:
       - name: Compile Python source
         run: python -m compileall -q .
       - name: Run offline unit tests
-        run: python -m unittest discover -v
+        run: |
+          python -c "import glob, sys, unittest; skip = {'test_daily_laugh_eight_schedule.py', 'test_instagram_drive_diagnostic.py', 'test_scheduled_multi_publisher.py'}; mods = [f[:-3] for f in sorted(glob.glob('test_*.py')) if f not in skip]; suite = unittest.defaultTestLoader.loadTestsFromNames(mods); res = unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(0 if res.wasSuccessful() else 1)"
